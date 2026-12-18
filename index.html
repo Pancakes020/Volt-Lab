@@ -39,6 +39,10 @@
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9.2 18h5.6M10.2 21h3.6M8.2 15.2a6 6 0 1 1 7.6 0c-.7.8-1.1 1.6-1.3 2.3h-5c-.2-.7-.6-1.5-1.3-2.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="btn-label">Guide</span>
         </button>
+        <button class="btn btn-ghost btn-small" id="quizBtn" type="button" title="Take a short quiz" aria-label="Take a short quiz">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 6.5h11M8 12h11M8 17.5h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m3.5 6.5 1.3 1.3 2.2-2.5M3.5 12l1.3 1.3 2.2-2.5M3.5 17.5l1.3 1.3 2.2-2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="btn-label">Quiz me</span>
+        </button>
         <button class="btn btn-ghost btn-small" id="tutorialBtn" type="button" title="Open the tutorial" aria-label="Open the tutorial">
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.7 2.2c-.9.5-1.3 1-1.3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.1" fill="currentColor"/></svg>
           <span class="btn-label">Tutorial</span>
@@ -147,6 +151,34 @@
         <div class="inspector-body" id="inspectorBody"></div>
       </aside>
     </main>
+  </div>
+
+  <div class="quiz" id="quiz" hidden>
+    <div class="quiz-shade" id="quizShade"></div>
+    <section class="quiz-card" id="quizCard" role="dialog" aria-modal="true" aria-labelledby="quizTitle" aria-describedby="quizPrompt">
+      <div class="quiz-topline">
+        <span class="quiz-kicker" id="quizKicker">Quiz me</span>
+        <div class="quiz-top-right">
+          <span class="quiz-progress" id="quizProgress">1 of 5</span>
+          <button class="quiz-close" id="quizClose" type="button" aria-label="Close quiz">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="quiz-dots" id="quizDots" aria-hidden="true"></div>
+      <h2 id="quizTitle"></h2>
+      <p class="quiz-prompt" id="quizPrompt"></p>
+      <div class="quiz-body" id="quizBody"></div>
+      <div class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite" hidden></div>
+      <div class="quiz-actions">
+        <button class="btn btn-quiet" id="quizCloseBottom" type="button">Close</button>
+        <div class="quiz-action-right">
+          <button class="btn btn-primary" id="quizCheck" type="button" hidden>Check answer</button>
+          <button class="btn btn-primary" id="quizNext" type="button" hidden>Next question</button>
+          <button class="btn btn-primary" id="quizRetry" type="button" hidden>Try again</button>
+        </div>
+      </div>
+    </section>
   </div>
 
   <div class="tutorial" id="tutorial" hidden>

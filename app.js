@@ -22,11 +22,11 @@
       kind: 'input',
       inputs: 0,
       outputs: 1,
-      short: 'Manual 0 / 1 switch',
-      tagline: 'A switch you control by hand.',
+      short: 'A hand switch. ON sends 1, OFF sends 0.',
+      tagline: 'A hand switch. ON sends 1, OFF sends 0.',
       formulaLabel: 'Signal',
       formula: 'OUT = 0 or 1',
-      what: 'A Toggle is a manual input. When it is ON, it sends a steady HIGH (1) signal. When it is OFF, it sends LOW (0). Click it on the board to flip it.',
+      what: 'A Toggle is a hand switch. When it is ON, it sends HIGH (1). When it is OFF, it sends LOW (0). Click it on the board to flip it.',
       uses: [
         'Testing a gate by hand.',
         'Holding an input at 1 or 0 while you build.'
@@ -38,13 +38,13 @@
       kind: 'gate',
       inputs: 2,
       outputs: 1,
-      short: 'Both inputs HIGH',
-      tagline: 'Both inputs must be HIGH.',
+      short: 'Switch A AND Switch B must be ON to light the lamp.',
+      tagline: 'Switch A AND Switch B must be ON to light the lamp.',
       formulaLabel: 'Logic',
       formula: 'Y = A · B',
       eval: (a, b) => (a && b ? 1 : 0),
       table: AND_TABLE,
-      what: 'AND gives a HIGH output only when input A and input B are both HIGH. If either input is LOW, the output is LOW.',
+      what: 'AND gives a HIGH output only when Switch A and Switch B are both ON (HIGH). If either switch is OFF (LOW), the output is LOW.',
       uses: [
         'Deciding when two conditions must both be true, like a key AND a button unlocking a door.',
         'Blocking a signal: one LOW input stops the whole path.'
@@ -56,13 +56,13 @@
       kind: 'gate',
       inputs: 2,
       outputs: 1,
-      short: 'Any input HIGH',
-      tagline: 'At least one input must be HIGH.',
+      short: 'Switch A OR Switch B can light the lamp.',
+      tagline: 'Switch A OR Switch B can light the lamp.',
       formulaLabel: 'Logic',
       formula: 'Y = A + B',
       eval: (a, b) => (a || b ? 1 : 0),
       table: OR_TABLE,
-      what: 'OR gives a HIGH output when input A, input B, or both are HIGH. The output is LOW only when both inputs are LOW.',
+      what: 'OR gives a HIGH output when Switch A, Switch B, or both are ON (HIGH). The output is LOW only when both switches are OFF (LOW).',
       uses: [
         'Combining two ways to turn something on, like either of two doorbell buttons.',
         'Passing a signal when any one source is active.'
@@ -74,13 +74,13 @@
       kind: 'gate',
       inputs: 1,
       outputs: 1,
-      short: 'Flips the signal',
-      tagline: 'Flips the signal. Also called an inverter.',
+      short: 'NOT flips the signal: ON becomes OFF.',
+      tagline: 'NOT flips the signal: ON becomes OFF.',
       formulaLabel: 'Logic',
       formula: 'Y = ¬A',
       eval: (a) => (a ? 0 : 1),
       table: NOT_TABLE,
-      what: 'NOT has one input. It turns a HIGH signal into LOW, and a LOW signal into HIGH.',
+      what: 'NOT has one input. It turns ON (HIGH) into OFF (LOW), and OFF (LOW) into ON (HIGH). It is also called an inverter.',
       uses: [
         'Making an inverter, such as turning a "door closed" signal into "door open".',
         'Building other gates and simple on/off controls.'
@@ -92,13 +92,13 @@
       kind: 'gate',
       inputs: 2,
       outputs: 1,
-      short: 'Inputs are different',
-      tagline: 'HIGH when the inputs are different.',
+      short: 'Exclusive OR: ON when Switch A and Switch B are different.',
+      tagline: 'Exclusive OR: ON when Switch A and Switch B are different.',
       formulaLabel: 'Logic',
       formula: 'Y = A ⊕ B',
       eval: (a, b) => (a !== b ? 1 : 0),
       table: XOR_TABLE,
-      what: 'XOR gives a HIGH output when its two inputs are different: one HIGH and one LOW. When both inputs are the same, the output is LOW.',
+      what: 'XOR means Exclusive OR. It gives a HIGH output when Switch A and Switch B are different: one ON and one OFF. When both switches are the same, the output is LOW.',
       uses: [
         'Checking whether two bits differ.',
         'Binary addition and parity checks.',
@@ -111,13 +111,13 @@
       kind: 'gate',
       inputs: 2,
       outputs: 1,
-      short: 'Not both HIGH',
-      tagline: 'AND, then flipped.',
+      short: 'Not AND: OFF only when Switch A AND Switch B are ON.',
+      tagline: 'Not AND: OFF only when Switch A AND Switch B are ON.',
       formulaLabel: 'Logic',
       formula: 'Y = ¬(A · B)',
       eval: (a, b) => (a && b ? 0 : 1),
       table: NAND_TABLE,
-      what: 'NAND is an AND gate with its output flipped. It gives a LOW output only when both inputs are HIGH. In every other case, the output is HIGH.',
+      what: 'NAND means Not AND. It is an AND gate with its output flipped. It gives a LOW output only when Switch A and Switch B are both ON. In every other case, the output is HIGH.',
       uses: [
         'Building other logic gates from one kind of part.',
         'Simple latches and safety circuits that default to on.'
@@ -129,13 +129,13 @@
       kind: 'gate',
       inputs: 2,
       outputs: 1,
-      short: 'No inputs HIGH',
-      tagline: 'OR, then flipped.',
+      short: 'Not OR: ON only when neither switch is ON.',
+      tagline: 'Not OR: ON only when neither switch is ON.',
       formulaLabel: 'Logic',
       formula: 'Y = ¬(A + B)',
       eval: (a, b) => (a || b ? 0 : 1),
       table: NOR_TABLE,
-      what: 'NOR is an OR gate with its output flipped. It gives a HIGH output only when both inputs are LOW.',
+      what: 'NOR means Not OR. It is an OR gate with its output flipped. It gives a HIGH output only when both switches are OFF (LOW).',
       uses: [
         'Detecting when nothing is active.',
         'Simple memory latches and cross-coupled circuits.'
@@ -147,13 +147,13 @@
       kind: 'gate',
       inputs: 2,
       outputs: 1,
-      short: 'Inputs are the same',
-      tagline: 'HIGH when the inputs are the same.',
+      short: 'Exclusive NOR: ON when both switches match.',
+      tagline: 'Exclusive NOR: ON when both switches match.',
       formulaLabel: 'Logic',
       formula: 'Y = ¬(A ⊕ B)',
       eval: (a, b) => (a === b ? 1 : 0),
       table: XNOR_TABLE,
-      what: 'XNOR is XOR with its output flipped. It gives a HIGH output when both inputs are the same: both HIGH or both LOW.',
+      what: 'XNOR means Exclusive NOR. It is XOR with its output flipped. It gives a HIGH output when Switch A and Switch B are the same: both ON or both OFF.',
       uses: [
         'Equality checks: "are these two bits the same?"',
         'Parity checks and simple comparators.'
@@ -165,11 +165,11 @@
       kind: 'output',
       inputs: 1,
       outputs: 0,
-      short: 'Glows on HIGH',
-      tagline: 'An output that glows on HIGH.',
+      short: 'Lights up when its input is ON (1).',
+      tagline: 'Lights up when its input is ON (1).',
       formulaLabel: 'Signal',
       formula: 'GLOWS WHEN IN = 1',
-      what: 'A Lamp is an output. It glows amber when its input is HIGH (1) and stays dark when the input is LOW (0).',
+      what: 'A Lamp is an output. It glows amber when its input is ON (HIGH, 1) and stays dark when the input is OFF (LOW, 0).',
       uses: [
         'Showing the result of a circuit.',
         'Checking whether a logic idea works.'
@@ -294,6 +294,7 @@
 
   const LIBRARY_KEY = 'voltLabSavedPartsV1';
   const GUIDE_PROGRESS_KEY = 'voltLabGuideProgressV1';
+  const TUTORIAL_SEEN_KEY = 'voltLabTutorialSeenV1';
   const savedGroups = [];
   const undoStack = [];
   const redoStack = [];
@@ -343,6 +344,22 @@
     buildGuideBody: $('#buildGuideBody'),
     guideProgressText: $('#guideProgressText'),
     guideProgressBar: $('#guideProgressBar'),
+    quizBtn: $('#quizBtn'),
+    quiz: $('#quiz'),
+    quizShade: $('#quizShade'),
+    quizCard: $('#quizCard'),
+    quizClose: $('#quizClose'),
+    quizCloseBottom: $('#quizCloseBottom'),
+    quizKicker: $('#quizKicker'),
+    quizProgress: $('#quizProgress'),
+    quizDots: $('#quizDots'),
+    quizTitle: $('#quizTitle'),
+    quizPrompt: $('#quizPrompt'),
+    quizBody: $('#quizBody'),
+    quizFeedback: $('#quizFeedback'),
+    quizCheck: $('#quizCheck'),
+    quizNext: $('#quizNext'),
+    quizRetry: $('#quizRetry'),
     tutorialBtn: $('#tutorialBtn'),
     guideToggle: $('#guideToggle'),
     inspector: $('#inspector'),
@@ -2249,7 +2266,7 @@
       target: '.palette .part-item[data-type="toggle"]',
       kicker: '3 of 7 · Your turn',
       title: 'Add a switch.',
-      body: 'Click Toggle on the shelf. It is your manual input: OFF sends 0, and ON sends 1.',
+      body: 'Click Toggle on the shelf. It is your hand switch: OFF sends 0, and ON sends 1.',
       tip: 'You can also drag the Toggle onto the board.',
       auto: 'Add it for me',
       check: () => state.parts.some((part) => part.type === 'toggle')
@@ -2299,8 +2316,8 @@
       art: 'spark',
       kicker: 'Ready to build',
       title: 'Your bench is open.',
-      body: 'Add more gates and test your ideas. A good first challenge: can you make a light that turns on only when two switches are on? That is an AND gate.',
-      tip: 'Right-click a part or wire to remove it. Right-drag a box to select parts and wires. Use Save and Load to keep a circuit. Open Guide for tasks, or Tutorial to see this tour again.',
+      body: 'Add more gates and test your ideas. A good first challenge: can you make a light that turns on only when Switch A AND Switch B are ON? That is an AND gate.',
+      tip: 'Right-click a part or wire to remove it. Right-drag a box to select parts and wires. Use Save and Load to keep a circuit. Open Guide for tasks, Quiz me to test yourself, or Tutorial to see this tour again.',
       next: 'Start building'
     }
   ];
@@ -2317,6 +2334,7 @@
   }
 
   function startTutorial() {
+    if (quizState.active) closeQuiz();
     state.tutorial.active = true;
     state.tutorial.step = 0;
     state.tutorial.focusId = null;
@@ -2328,6 +2346,7 @@
   }
 
   function closeTutorial() {
+    markTutorialSeen();
     state.tutorial.active = false;
     els.tutorial.hidden = true;
     els.tutSpot.hidden = true;
@@ -2801,6 +2820,13 @@
   }
 
   function onKeyDown(event) {
+    if (quizState.active) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeQuiz();
+      }
+      return;
+    }
     const tag = event.target && event.target.tagName ? event.target.tagName.toLowerCase() : '';
     const typing = tag === 'input' || tag === 'textarea' || tag === 'select' || (event.target && event.target.isContentEditable);
 
@@ -3738,6 +3764,22 @@
     }
   }
 
+  function hasSeenTutorial() {
+    try {
+      return window.localStorage.getItem(TUTORIAL_SEEN_KEY) === '1';
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function markTutorialSeen() {
+    try {
+      window.localStorage.setItem(TUTORIAL_SEEN_KEY, '1');
+    } catch (error) {
+      // Ignore storage errors.
+    }
+  }
+
   function refreshGuideState() {
     const newlyDone = [];
     for (const goal of BUILD_GOALS) {
@@ -3814,6 +3856,7 @@
   }
 
   function openBuildGuide() {
+    if (quizState.active) closeQuiz();
     if (state.tutorial.active) closeTutorial();
     refreshGuideState();
     const nextGoal = BUILD_GOALS.find((goal) => !guideDoneState[goal.id]);
@@ -3875,6 +3918,299 @@
     }
     refreshTaskHighlight();
     renderBuildGuide();
+  }
+
+  /* ---------- Quiz ---------- */
+
+  const QUIZ_QUESTIONS = [
+    {
+      type: 'choice',
+      title: 'Why is it called an AND gate?',
+      prompt: 'Pick the best explanation.',
+      options: [
+        'It lights the lamp only when both switches are OFF.',
+        'Switch A AND Switch B must be ON to light the lamp.',
+        'Switch A OR Switch B can light the lamp.',
+        'It flips the switch signal: ON becomes OFF.'
+      ],
+      answer: 1,
+      explain: 'AND needs both switches ON. One OFF switch is enough to keep the lamp dark.'
+    },
+    {
+      type: 'choice',
+      title: 'Which gate lets either switch light the lamp?',
+      prompt: 'Switch A OR Switch B should be enough.',
+      options: ['AND', 'NOT', 'OR', 'XNOR'],
+      answer: 2,
+      explain: 'OR lights the lamp when Switch A, Switch B, or both are ON.'
+    },
+    {
+      type: 'choice',
+      title: 'What does a NOT gate do?',
+      prompt: 'Choose the best description.',
+      options: [
+        'Lights the lamp only when both switches are ON.',
+        'Lights the lamp only when the switches are different.',
+        'Blocks the signal from reaching the lamp.',
+        'Flips the signal: ON becomes OFF, and OFF becomes ON.'
+      ],
+      answer: 3,
+      explain: 'NOT is also called an inverter. It flips 1 to 0 and 0 to 1.'
+    },
+    {
+      type: 'switch',
+      gate: 'and',
+      title: 'Make the AND gate light the lamp.',
+      prompt: 'Flip Switch A and Switch B, then check the lamp.',
+      explain: 'An AND gate needs Switch A AND Switch B ON to light the lamp.'
+    },
+    {
+      type: 'switch',
+      gate: 'xor',
+      title: 'Make the XOR gate light the lamp.',
+      prompt: 'Flip Switch A and Switch B so the lamp turns ON.',
+      explain: 'XOR is ON when the switches are different: one ON and one OFF.'
+    }
+  ];
+
+  const quizState = {
+    active: false,
+    index: 0,
+    answers: [],
+    answered: false,
+    selected: null,
+    switches: [0, 0]
+  };
+
+  function resetQuizRun() {
+    quizState.index = 0;
+    quizState.answers = [];
+    quizState.answered = false;
+    quizState.selected = null;
+    quizState.switches = [0, 0];
+  }
+
+  function openQuiz() {
+    if (state.tutorial.active) closeTutorial();
+    closeBuildGuide();
+    if (isCompact()) closeInspector();
+    resetQuizRun();
+    quizState.active = true;
+    els.quiz.hidden = false;
+    renderQuiz();
+    focusQuizStart();
+  }
+
+  function closeQuiz() {
+    if (!els.quiz || els.quiz.hidden) {
+      quizState.active = false;
+      return;
+    }
+    els.quiz.hidden = true;
+    quizState.active = false;
+    if (els.quizBtn) els.quizBtn.focus();
+  }
+
+  function retryQuiz() {
+    resetQuizRun();
+    renderQuiz();
+    focusQuizStart();
+  }
+
+  function focusQuizStart() {
+    const target = els.quizBody.querySelector('[data-quiz-option], [data-quiz-switch]')
+      || (els.quizRetry.hidden ? null : els.quizRetry);
+    if (target) target.focus();
+  }
+
+  function quizDotsHTML() {
+    const total = QUIZ_QUESTIONS.length;
+    const finished = quizState.index >= total;
+    return QUIZ_QUESTIONS.map((_, index) => {
+      const answer = quizState.answers[index];
+      let cls = '';
+      if (answer) cls = answer.correct ? 'is-correct' : 'is-wrong';
+      else if (!finished && index === quizState.index) cls = 'is-current';
+      return `<i class="${cls}"></i>`;
+    }).join('');
+  }
+
+  function quizChoiceHTML(question) {
+    const letters = ['A', 'B', 'C', 'D'];
+    const answered = quizState.answered;
+    const selected = quizState.selected;
+    const options = question.options.map((text, index) => {
+      let cls = 'quiz-option';
+      let mark = '';
+      if (answered) {
+        if (index === question.answer) {
+          cls += ' is-correct';
+          mark = '✓';
+        } else if (index === selected) {
+          cls += ' is-wrong';
+          mark = '✕';
+        }
+      }
+      return `<button class="${cls}" type="button" data-quiz-option="${index}"${answered ? ' disabled' : ''}>
+        <span class="quiz-option-letter">${letters[index]}</span>
+        <span class="quiz-option-text">${escapeAttr(text)}</span>
+        <span class="quiz-option-mark" aria-hidden="true">${mark}</span>
+      </button>`;
+    }).join('');
+    return `<div class="quiz-options">${options}</div>`;
+  }
+
+  function quizSwitchHTML(question) {
+    const def = PARTS[question.gate];
+    const [a, b] = quizState.switches;
+    const out = def.eval(a, b) ? 1 : 0;
+    const locked = quizState.answered;
+    const switchButton = (index, name, value) => `
+      <button class="quiz-switch${value ? ' is-on' : ''}" type="button" data-quiz-switch="${index}" aria-pressed="${value ? 'true' : 'false'}"${locked ? ' disabled' : ''}>
+        <span class="quiz-switch-name">${name}</span>
+        <span class="quiz-switch-control">
+          <span class="quiz-switch-state">${value ? 'ON' : 'OFF'}</span>
+          <span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>
+        </span>
+      </button>`;
+    return `
+      <div class="quiz-circuit" role="group" aria-label="${def.name} gate with Switch A, Switch B, and a lamp">
+        <div class="quiz-switches">
+          ${switchButton(0, 'Switch A', a)}
+          ${switchButton(1, 'Switch B', b)}
+        </div>
+        <div class="quiz-stage">
+          <div class="quiz-gate${out ? ' is-high' : ''}">
+            <span class="quiz-gate-icon" aria-hidden="true">${gateIcon(question.gate)}</span>
+            <span class="quiz-gate-name">${def.name}</span>
+          </div>
+          <span class="quiz-arrow${out ? ' is-high' : ''}" aria-hidden="true">→</span>
+          <div class="quiz-lamp${out ? ' is-lit' : ''}" role="img" aria-label="Lamp is ${out ? 'lit' : 'dark'}">
+            <span class="quiz-lamp-icon" aria-hidden="true">${lampIcon()}</span>
+            <span class="quiz-lamp-name">Lamp</span>
+            <span class="quiz-lamp-state">${out ? 'ON' : 'OFF'}</span>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderQuizFeedback(question) {
+    if (!quizState.answered) {
+      els.quizFeedback.hidden = true;
+      els.quizFeedback.innerHTML = '';
+      els.quizFeedback.className = 'quiz-feedback';
+      return;
+    }
+    const answer = quizState.answers[quizState.index];
+    const correct = Boolean(answer && answer.correct);
+    let text = question.explain;
+    if (question.type === 'choice' && !correct) {
+      text = `The correct answer is “${question.options[question.answer]}”. ${question.explain}`;
+    }
+    els.quizFeedback.hidden = false;
+    els.quizFeedback.className = `quiz-feedback ${correct ? 'is-correct' : 'is-wrong'}`;
+    els.quizFeedback.innerHTML = `<strong>${correct ? 'Correct!' : 'Not quite.'}</strong> ${escapeAttr(text)}`;
+  }
+
+  function renderQuiz() {
+    if (!quizState.active) return;
+    const total = QUIZ_QUESTIONS.length;
+    const finished = quizState.index >= total;
+    els.quizDots.innerHTML = quizDotsHTML();
+    els.quizCard.scrollTop = 0;
+
+    if (finished) {
+      const score = quizState.answers.filter((answer) => answer && answer.correct).length;
+      const message = score === total
+        ? 'You know your gates. Try building them on the board.'
+        : (score >= total - 2
+          ? 'Good work. Open the Guide to review the gates you missed.'
+          : 'Keep practicing. Open the Guide, then try the quiz again.');
+      els.quizKicker.textContent = 'Quiz complete';
+      els.quizProgress.textContent = `${score} / ${total}`;
+      els.quizTitle.textContent = score === total ? 'Perfect score!' : (score >= total - 2 ? 'Nice work!' : 'Good start!');
+      els.quizPrompt.textContent = `You got ${score} of ${total} correct.`;
+      els.quizBody.innerHTML = `
+        <div class="quiz-result">
+          <div class="quiz-score-ring"><strong>${score}</strong><span>of ${total}</span></div>
+          <p>${message}</p>
+        </div>`;
+      els.quizFeedback.hidden = true;
+      els.quizFeedback.innerHTML = '';
+      els.quizFeedback.className = 'quiz-feedback';
+      els.quizCheck.hidden = true;
+      els.quizNext.hidden = true;
+      els.quizRetry.hidden = false;
+      els.quizCloseBottom.textContent = 'Back to board';
+      return;
+    }
+
+    const question = QUIZ_QUESTIONS[quizState.index];
+    els.quizKicker.textContent = 'Quiz me';
+    els.quizProgress.textContent = `${quizState.index + 1} of ${total}`;
+    els.quizTitle.textContent = question.title;
+    els.quizPrompt.textContent = question.prompt;
+    els.quizBody.innerHTML = question.type === 'choice' ? quizChoiceHTML(question) : quizSwitchHTML(question);
+    renderQuizFeedback(question);
+
+    els.quizCheck.hidden = !(question.type === 'switch' && !quizState.answered);
+    els.quizNext.hidden = !quizState.answered;
+    els.quizNext.textContent = quizState.index === total - 1 ? 'See my score' : 'Next question';
+    els.quizRetry.hidden = true;
+    els.quizCloseBottom.textContent = 'Close';
+  }
+
+  function answerQuizChoice(index) {
+    const question = QUIZ_QUESTIONS[quizState.index];
+    if (!question || question.type !== 'choice' || quizState.answered) return;
+    if (index < 0 || index >= question.options.length) return;
+    quizState.selected = index;
+    quizState.answered = true;
+    quizState.answers[quizState.index] = { correct: index === question.answer, selected: index };
+    renderQuiz();
+    els.quizNext.focus();
+  }
+
+  function toggleQuizSwitch(index) {
+    const question = QUIZ_QUESTIONS[quizState.index];
+    if (!question || question.type !== 'switch' || quizState.answered) return;
+    if (index !== 0 && index !== 1) return;
+    quizState.switches[index] = quizState.switches[index] ? 0 : 1;
+    renderQuiz();
+    const button = els.quizBody.querySelector(`[data-quiz-switch="${index}"]`);
+    if (button) button.focus();
+  }
+
+  function checkQuizSwitch() {
+    const question = QUIZ_QUESTIONS[quizState.index];
+    if (!question || question.type !== 'switch' || quizState.answered) return;
+    const def = PARTS[question.gate];
+    const out = def.eval(quizState.switches[0], quizState.switches[1]) ? 1 : 0;
+    const correct = out === 1;
+    quizState.answered = true;
+    quizState.answers[quizState.index] = { correct, selected: quizState.switches.slice() };
+    renderQuiz();
+    els.quizNext.focus();
+  }
+
+  function nextQuizQuestion() {
+    if (!quizState.answered) return;
+    quizState.index += 1;
+    quizState.answered = false;
+    quizState.selected = null;
+    quizState.switches = [0, 0];
+    renderQuiz();
+    focusQuizStart();
+  }
+
+  function onQuizBodyClick(event) {
+    const option = event.target.closest('[data-quiz-option]');
+    if (option) {
+      answerQuizChoice(Number(option.dataset.quizOption));
+      return;
+    }
+    const switchBtn = event.target.closest('[data-quiz-switch]');
+    if (switchBtn) toggleQuizSwitch(Number(switchBtn.dataset.quizSwitch));
   }
 
   /* ---------- Bind events ---------- */
@@ -3942,6 +4278,14 @@
     els.buildGuideBtn.addEventListener('click', toggleBuildGuide);
     els.closeBuildGuide.addEventListener('click', closeBuildGuide);
     els.buildGuideBody.addEventListener('click', onBuildGuideBodyClick);
+    els.quizBtn.addEventListener('click', openQuiz);
+    els.quizClose.addEventListener('click', closeQuiz);
+    els.quizCloseBottom.addEventListener('click', closeQuiz);
+    els.quizShade.addEventListener('click', closeQuiz);
+    els.quizBody.addEventListener('click', onQuizBodyClick);
+    els.quizCheck.addEventListener('click', checkQuizSwitch);
+    els.quizNext.addEventListener('click', nextQuizQuestion);
+    els.quizRetry.addEventListener('click', retryQuiz);
     els.tutorialBtn.addEventListener('click', () => {
       if (state.tutorial.active) return;
       startTutorial();
@@ -3965,9 +4309,11 @@
     renderInspector();
     updateUndoButtons();
 
-    // Let the board paint first, then open the tutorial.
+    // Let the board paint first, then open the tutorial once.
     setTimeout(() => {
-      if (!state.tutorial.active) startTutorial();
+      if (state.tutorial.active || quizState.active || hasSeenTutorial()) return;
+      markTutorialSeen();
+      startTutorial();
     }, 320);
   }
 
